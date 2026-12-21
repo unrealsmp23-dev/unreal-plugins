@@ -103,7 +103,6 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   <a class="l" href="#plugins">Plugins</a>
   <a class="l" href="#changelog">Changelog</a>
   <a class="l" href="#docs">Docs</a>
-  <button class="btn edit" id="editBtn" hidden>Edit site</button>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
@@ -259,7 +258,7 @@ function drawCmds(){
   if(!cmds.length){$('cmds').innerHTML=`<p class="note">${editing?'No commands yet. Use Add command.':'Docs coming soon.'}</p>`;return}
   $('cmds').innerHTML=cmds.map(c=>`<div class="cmd" data-id="${esc(c.id)}"><pre><code>${esc(c.cmd)}</code></pre><button class="copy">Copy</button><p>${esc(c.desc)}</p>${editing?`<div class="tools"><button class="mini" data-act="edit">Edit</button><button class="mini del" data-act="del">Delete</button></div>`:''}</div>`).join('');
 }
-const drawAll=()=>{drawBars();drawPlugs();drawLogs();drawCmds();$('barTools').hidden=!editing;$('addPlug').hidden=!editing;$('addLog').hidden=!editing;$('addCmd').hidden=!editing;$('editBtn').classList.toggle('on',editing);$('editBtn').textContent=editing?'Done editing':'Edit site'};
+const drawAll=()=>{drawBars();drawPlugs();drawLogs();drawCmds();$('barTools').hidden=!editing;$('addPlug').hidden=!editing;$('addLog').hidden=!editing;$('addCmd').hidden=!editing;};
 $('bars').addEventListener('focusout',()=>setTimeout(()=>{if(pendingBars)drawBars()},0));
 drawAll();
 
@@ -272,7 +271,7 @@ async function write(fn,okMsg){
   }
 }
 
-$('editBtn').addEventListener('click',()=>{editing=!editing;drawAll()});
+
 $('addBar').addEventListener('click',()=>write(()=>db.collection('bars').add({name:'New bar',pct:0,note:'',order:Date.now()}),'Bar added.'));
 $('bars').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||!db)return;
